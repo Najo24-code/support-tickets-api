@@ -1,118 +1,140 @@
-# De Tickets De Soporte Con Tickets Y Proyectos
+<code>support-tickets-api</code>
 
-![CI](https://github.com/Najo24-code/de-tickets-de-soporte-con-tickets-y-proyectos/workflows/CI/badge.svg)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?logo=fastapi)
-![License](https://img.shields.io/badge/License-MIT-green)
+# Support Ticket & Project System
 
-Sistema de tickets de soporte con tickets y proyectos
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white&style=flat-square&labelColor=0d1117)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?logo=fastapi&logoColor=white&style=flat-square&labelColor=0d1117)](https://fastapi.tiangolo.com/)
+[![JWT Auth](https://img.shields.io/badge/JWT-Auth-orange?style=flat-square&labelColor=0d1117)](https://jwt.io/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white&style=flat-square&labelColor=0d1117)](https://www.docker.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square&labelColor=0d1117)](LICENSE)
 
-## ✨ Features
+A RESTful API for managing support tickets and projects with user authentication, multi-entity CRUD operations, CSV export, and a responsive SPA frontend. Built with FastAPI, SQLAlchemy, and JWT authentication.
 
-- ✅ API REST completa con FastAPI
-- ✅ Autenticación JWT segura
-- ✅ Frontend multi-entidad responsive
-- ✅ Docker ready para deploy
-- ✅ Tests automatizados
-- ✅ CI/CD con GitHub Actions
+---
 
-## 🖼️ Screenshots
+## $ quickstart
 
-<div align="center">
-  <img src="docs/screenshot-login.png" alt="Login" width="400">
-  <img src="docs/screenshot-dashboard.png" alt="Dashboard" width="400">
-</div>
+### Docker (recommended)
 
-## 🚀 Quick Start
-
-### Con Docker (recomendado)
 ```bash
+git clone https://github.com/Najo24-code/support-tickets-api.git
+cd support-tickets-api
 docker-compose up -d
 ```
 
-Abre http://localhost:8000
+Open http://localhost:8000
 
 ### Manual
-```bash
-# Clonar
-git clone https://github.com/Najo24-code/de-tickets-de-soporte-con-tickets-y-proyectos.git
-cd de-tickets-de-soporte-con-tickets-y-proyectos
 
-# Instalar dependencias
+```bash
+git clone https://github.com/Najo24-code/support-tickets-api.git
+cd support-tickets-api
+
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
-# Ejecutar
 uvicorn main:app --reload
 ```
 
-## 📁 Estructura del Proyecto
+---
+
+## $ tree
+
 ```
-de-tickets-de-soporte-con-tickets-y-proyectos/
-├── main.py              # Entry point FastAPI
-├── auth.py              # Autenticación JWT
-├── models.py            # Modelos SQLAlchemy
-├── schemas.py           # Schemas Pydantic
-├── database.py          # Configuración DB
-├── routes/              # Endpoints API
+support-tickets-api/
+├── main.py              # FastAPI entry point
+├── auth.py              # JWT authentication
+├── models.py            # SQLAlchemy models (Ticket, Proyecto)
+├── schemas.py           # Pydantic schemas
+├── database.py          # Database configuration
+├── routes/
+│   ├── __init__.py
+│   ├── items.py         # Tickets & Projects CRUD
+│   └── export.py        # CSV export endpoints
 ├── frontend/
-│   └── index.html       # Frontend SPA
-├── tests/               # Tests unitarios
+│   └── index.html       # SPA frontend
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   └── test_api.py
+├── docs/                # Screenshots
 ├── Dockerfile
 ├── docker-compose.yml
 └── requirements.txt
 ```
 
-## 🔌 API Endpoints
+---
 
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST | `/auth/register` | Crear cuenta |
-| POST | `/auth/login` | Iniciar sesión |
-| GET | `/auth/me` | Usuario actual |
-| GET | `/items/` | Listar items |
-| POST | `/items/` | Crear item |
-| GET | `/items/{id}` | Obtener item |
-| PUT | `/items/{id}` | Actualizar item |
-| DELETE | `/items/{id}` | Eliminar item |
+## $ endpoints
 
-## 🧪 Tests
+### Authentication
+
+| Method | Endpoint        | Description         |
+|--------|-----------------|---------------------|
+| POST   | `/auth/register`| Create a new account|
+| POST   | `/auth/login`   | Log in and get JWT  |
+| GET    | `/auth/me`      | Get current user    |
+
+### Tickets
+
+| Method | Endpoint            | Description         |
+|--------|---------------------|---------------------|
+| GET    | `/items/`           | List all tickets    |
+| POST   | `/items/`           | Create a new ticket |
+| GET    | `/items/{id}`       | Get ticket by ID    |
+| PUT    | `/items/{id}`       | Update a ticket     |
+| DELETE | `/items/{id}`       | Delete a ticket     |
+
+### Projects
+
+| Method | Endpoint                  | Description              |
+|--------|---------------------------|--------------------------|
+| GET    | `/items/proyectos/`       | List all projects        |
+| POST   | `/items/proyectos/`       | Create a new project     |
+| GET    | `/items/proyectos/{id}`   | Get project by ID        |
+| PUT    | `/items/proyectos/{id}`   | Update a project         |
+| DELETE | `/items/proyectos/{id}`   | Delete a project         |
+
+### CSV Export
+
+| Method | Endpoint                    | Description              |
+|--------|-----------------------------|--------------------------|
+| GET    | `/items/tickets/csv`        | Export tickets as CSV    |
+| GET    | `/items/proyectos/csv`      | Export projects as CSV   |
+
+---
+
+## $ env
+
+| Variable          | Description            | Default                   |
+|-------------------|------------------------|---------------------------|
+| `DATABASE_URL`    | Database connection URL| `sqlite:///./data/app.db` |
+| `JWT_SECRET`      | Secret key for JWT     | *(required)*              |
+| `JWT_ALGORITHM`   | JWT signing algorithm  | `HS256`                   |
+
+---
+
+## $ test
+
 ```bash
 pytest tests/ -v
 ```
 
-## 🐳 Docker
+---
+
+## $ docker
+
 ```bash
 # Build
-docker build -t de-tickets-de-soporte-con-tickets-y-proyectos .
+docker build -t support-tickets-api .
 
 # Run
-docker run -p 8000:8000 de-tickets-de-soporte-con-tickets-y-proyectos
+docker run -p 8000:8000 support-tickets-api
 ```
-
-## 📝 Variables de Entorno
-
-| Variable | Descripción | Default |
-|----------|-------------|---------|
-| `DATABASE_URL` | URL de la base de datos | `sqlite:///./data/app.db` |
-| `JWT_SECRET` | Secreto para tokens JWT | (requerido) |
-| `JWT_ALGORITHM` | Algoritmo JWT | `HS256` |
-
-## 🤝 Contribuir
-
-1. Fork el proyecto
-2. Crea tu branch (`git checkout -b feature/nueva-feature`)
-3. Commit tus cambios (`git commit -m 'Add nueva feature'`)
-4. Push al branch (`git push origin feature/nueva-feature`)
-5. Abre un Pull Request
-
-## 📄 License
-
-MIT © 2026 [Najo24-code](https://github.com/Najo24-code)
 
 ---
 
-<div align="center">
-  <sub>Built with ❤️ using FastAPI + Python</sub>
-</div>
+## $ license
+
+MIT © 2026 [Najo24-code](https://github.com/Najo24-code)
